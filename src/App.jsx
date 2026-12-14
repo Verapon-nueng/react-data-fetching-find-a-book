@@ -26,7 +26,12 @@ function App() {
       setBooks([]);
       return;
     }
-    getBooks();
+
+    const timerId = setTimeout(() => {
+      getBooks();
+    }, 500);
+
+    return () => clearTimeout(timerId);
   }, [query]);
 
   return (
